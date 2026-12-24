@@ -12,4 +12,12 @@ The 90-second demo covers a medical request, relay delivery, operator acknowledg
 
 ## Run the simulation
 
-[Download aSoSciate.zip](https://raw.githubusercontent.com/stephen-dev-237/aSoSciate/main/aSoSciate.zip) and extract the entire folder. Open `aSoSciate.html` in Chrome or Edge, or double-click `Launch aSoSciate.cmd` on Windows.
+Clone the repository or choose **Code → Download ZIP** and extract it. Open `aSoSciate.html` in Chrome or Edge. On Windows you can also double-click `Launch aSoSciate.cmd`.
+
+To test a radio failure, open **Control room** and choose **Simulate LoRa outage for D**. Watch the station retry twice, then select **Restore D** to reconnect.
+
+## Edit the project
+
+Browse [Source](Source/) and open [Source/index.html](Source/index.html) locally to test changes. The standalone `aSoSciate.html` is a separate build and does not automatically reflect source edits.
+
+See [Quick start](Quick%20start.txt) for controls and simulation details.

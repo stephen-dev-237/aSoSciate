@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>aSoSciate · Chennai flood simulation</title>
+<link rel="stylesheet" href="map.css">
+</head>
+<body>
+<canvas id="city" aria-label="Interactive map of the Adyar River area, Chennai"></canvas>
+<div id="shade"></div>
+<div id="loading">Building Chennai…</div>
+<svg id="links" aria-hidden="true"></svg>
+<div id="markers"><span id="riverName">Adyar River</span></div>
+<header>
+  <div class="logo"><img src="aSoSciate-Logo-White.png" alt="aSoSciate"></div>
+  <div class="place"><i data-icon="pin"></i>Chennai, IN</div>
+  <div class="status glass">
+    <span><i data-icon="radio"></i>LoRa <b id="connected">4/4</b></span>
+    <span id="cell"><i data-icon="cell"></i><em>Cellular</em> <b>Online</b></span>
+    <span id="grid"><i data-icon="power"></i><em>Grid</em> <b>Online</b></span>
+  </div>
+  <div class="toggle glass"><button id="flat">2D</button><button id="tilt" class="active">3D</button></div>
+  <button class="glass square" id="layers" title="Map layers" aria-label="Map layers"><i data-icon="layers"></i></button>
+</header>
+<div id="settings" class="glass" hidden>
+  <strong>Map layers</strong>
+  <label><input type="checkbox" checked id="zones">Estimated LoRa range</label>
+  <label><input type="checkbox" checked id="routes">Radio links</label>
+  <label><input type="checkbox" checked id="names">Site labels</label>
+  <label><input type="checkbox" checked id="towers">Cell towers</label>
+  <label><input type="checkbox" id="contours">Elevation contours</label>
+</div>
+<div class="controls">
+ <button class="compass glass" id="north" title="Face north" aria-label="Face north"><span>N</span><div></div></button>
+ <div class="glass">
+ <button id="plus" title="Zoom in" aria-label="Zoom in"><i data-icon="plus"></i></button>
+ <button id="minus" title="Zoom out" aria-label="Zoom out"><i data-icon="minus"></i></button>
+ </div>
+ <div class="glass">
+ <button id="rotate" title="Start automatic rotation" aria-label="Automatic rotation" aria-pressed="false"><i data-icon="rotate"></i></button>
+ <button id="home" title="Reset view" aria-label="Reset view"><i data-icon="focus"></i></button>
+ </div>
+</div>
+<button id="control" class="glass"><i data-icon="base"></i>Control room<span id="badge"></span></button>
+<aside class="glass fold" id="legend">
+  <button id="key">Map key <i data-icon="chevron"></i></button>
+  <div class="keybody">
+    <div><i data-icon="radio"></i>Community LoRa</div>
+    <div class="redKey"><i data-icon="radio"></i>LoRa powered off</div>
+    <div class="relay"><i data-icon="relay"></i>Relay</div>
+    <div class="base"><i data-icon="base"></i>Receiving station</div>
+    <div class="tower"><i data-icon="tower"></i>Cell tower</div>
+    <hr>
+    <div><u></u>Direct link</div><div class="relay"><u></u>Via relay</div>
+  </div>
+</aside>
+<section id="info" class="glass" hidden></section>
+<div id="outage" class="glass" hidden><span id="outageText" role="status"></span><button id="restore">Restore D</button></div>
+<div id="note" role="status" hidden></div>
+<section id="simulation" class="glass">
+  <div class="level"><i data-icon="wave"></i><div><small>Water rise</small><strong id="depth">0.0 m</strong></div></div>
+  <button id="flood"><i data-icon="wave"></i><span>Simulate Flood</span></button>
+  <button id="reset" title="Reset simulation" aria-label="Reset simulation"><i data-icon="reset"></i></button>
+  <div id="progress"></div>
+</section>
+<footer>
+<span class="hint">WASD to move &nbsp; · &nbsp; Arrows to tilt &amp; rotate &nbsp; · &nbsp; Scroll to zoom</span>
+<span class="credits">Simulated terrain &amp; structures · <a href="https://openfreemap.org/" target="_blank">OpenFreeMap</a> · <a href="https://openmaptiles.org/" target="_blank">OpenMapTiles</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank">© OpenStreetMap contributors</a></span>
+</footer>
+<script src="three.min.js"></script>
+<script src="geo.js"></script>
+<script src="terrain.js"></script>
+<script src="map.js"></script>
+<script src="operations.js"></script>
+</body></html>

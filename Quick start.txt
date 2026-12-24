@@ -1,0 +1,23 @@
+aSoSciate  |  Chennai flood and LoRa simulation
+
+Extract the entire aSoSciate folder. On Windows, double-click Launch aSoSciate.cmd.
+You can also open aSoSciate.html directly in Chrome or Edge. It works offline.
+
+Click the curved arrow in the right toolbar to start a slow orbit. Click again
+to pause. Drag to pan, right-drag to orbit, scroll to zoom, or use WASD and
+the arrow keys. The viewfinder button restores the overview.
+
+Open Control room and choose Simulate LoRa outage for D. Its dome turns
+red when powered off. The station checks the radio and retries twice before
+reporting 3/4. Click Restore D to switch it on and verify the reply.
+You can also select any community and use Switch off or Switch on.
+
+Click a community to send a welfare or emergency report. Use Control room
+to acknowledge requests, assign help, run a roll call, or test relay failure.
+Simulate Flood runs for about 19 seconds. The reset button starts a fresh run.
+
+The map uses OpenStreetMap geography. Buildings, elevations, radio links and
+flooding are simulated. The activity log stays in local browser storage.
+
+Source contains the editable version. Open Source/index.html to run those
+files directly. The top-level HTML is a separate, self-contained build.
